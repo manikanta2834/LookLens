@@ -1,0 +1,181 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Camera, 
+  Layers, 
+  History, 
+  Code2, 
+  Sparkles,
+  Battery,
+  Aperture
+} from 'lucide-react';
+import { motion } from 'motion/react';
+
+interface PhoneContainerProps {
+  children: React.ReactNode;
+  activeTab: 'showcase' | 'camera' | 'history' | 'architecture' | 'code';
+  onSelectTab: (tab: 'showcase' | 'camera' | 'history' | 'architecture' | 'code') => void;
+  isProcessing?: boolean;
+  historyCount?: number;
+}
+
+export const PhoneContainer: React.FC<PhoneContainerProps> = ({
+  children,
+  activeTab,
+  onSelectTab,
+  isProcessing = false,
+  historyCount = 0,
+}) => {
+  const [currentTime, setCurrentTime] = useState<string>('09:41');
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setCurrentTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }));
+    };
+    updateTime();
+    const timer = setInterval(updateTime, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="min-h-screen w-full bg-[#050505] flex items-center justify-center p-0 sm:p-4 md:p-6 lg:p-8 font-sans selection:bg-[#ff5352]/30 selection:text-[#ffb3ae]">
+      
+      {/* Ambient Backdrop Glows for Desktop */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden hidden sm:block">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-[#24ffcd]/5 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#ff5352]/5 rounded-full blur-[100px]" />
+      </div>
+
+      {/* Main Smartphone Shell (Strict Phone Dimensions on all devices) */}
+      <div className="relative w-full max-w-[430px] h-[100dvh] sm:h-[860px] sm:max-h-[95vh] bg-[#0c0c0c] sm:rounded-[48px] sm:border-[6px] sm:border-[#262626] sm:shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_0_2px_rgba(255,255,255,0.08),inset_0_0_12px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden z-10">
+        
+        {/* Physical Button Accents on Desktop Bezel */}
+        <div className="hidden sm:block absolute -left-[9px] top-28 w-[3px] h-10 bg-[#333] rounded-l-md" />
+        <div className="hidden sm:block absolute -left-[9px] top-42 w-[3px] h-12 bg-[#333] rounded-l-md" />
+        <div className="hidden sm:block absolute -left-[9px] top-58 w-[3px] h-12 bg-[#333] rounded-l-md" />
+        <div className="hidden sm:block absolute -right-[9px] top-36 w-[3px] h-16 bg-[#333] rounded-r-md" />
+
+        {/* PHONE TOP STATUS BAR */}
+        <div className="w-full h-11 px-6 pt-2 shrink-0 flex items-center justify-between z-30 select-none bg-[#0c0c0c]/80 backdrop-blur-md">
+          {/* Time */}
+          <span className="text-[13px] font-semibold text-white tracking-tight">
+            {currentTime}
+          </span>
+
+          {/* Dynamic Island / Camera Punch Hole */}
+          <div className="relative w-28 h-6 rounded-full bg-black border border-white/10 flex items-center justify-center px-2.5 shadow-inner">
+            {isProcessing ? (
+              <div className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#ff5352] animate-ping" />
+                <span className="text-[10px] font-mono-tech text-[#24ffcd] font-bold">NPU INT4</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#181818] border border-white/20" />
+                <span className="text-[9px] font-mono-tech font-bold text-[#c8c6c5] uppercase tracking-wider">
+                  LookLens
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Right Status Icons: Battery */}
+          <div className="flex items-center gap-1.5 text-white">
+            <div className="flex items-center gap-1">
+              <span className="text-[10px] font-mono-tech text-[#c8c6c5]">100%</span>
+              <Battery className="w-4 h-4 text-[#24ffcd]" />
+            </div>
+          </div>
+        </div>
+
+        {/* SCREEN INNER VIEWPORT */}
+        <div className="flex-1 overflow-y-auto overflow-x-hidden relative flex flex-col bg-[#0c0c0c] no-scrollbar">
+          {children}
+        </div>
+
+        {/* PHONE BOTTOM NAVIGATION BAR */}
+        <div className="w-full bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-white/10 px-4 py-2 shrink-0 z-30 flex items-center justify-around select-none">
+          <button
+            onClick={() => onSelectTab('camera')}
+            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+              activeTab === 'camera'
+                ? 'text-[#24ffcd]'
+                : 'text-[#929090] hover:text-white'
+            }`}
+          >
+            <div className={`p-1 rounded-lg ${activeTab === 'camera' ? 'bg-[#24ffcd]/15 text-[#24ffcd]' : ''}`}>
+              <Camera className="w-5 h-5" />
+            </div>
+            <span className="text-[10px] font-mono-tech font-bold">Scan AI</span>
+          </button>
+
+          <button
+            onClick={() => onSelectTab('showcase')}
+            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+              activeTab === 'showcase'
+                ? 'text-[#24ffcd]'
+                : 'text-[#929090] hover:text-white'
+            }`}
+          >
+            <div className={`p-1 rounded-lg ${activeTab === 'showcase' ? 'bg-[#24ffcd]/15 text-[#24ffcd]' : ''}`}>
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <span className="text-[10px] font-mono-tech font-bold">Overview</span>
+          </button>
+
+          <button
+            onClick={() => onSelectTab('history')}
+            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl relative transition-all ${
+              activeTab === 'history'
+                ? 'text-[#24ffcd]'
+                : 'text-[#929090] hover:text-white'
+            }`}
+          >
+            <div className={`p-1 rounded-lg ${activeTab === 'history' ? 'bg-[#24ffcd]/15 text-[#24ffcd]' : ''}`}>
+              <History className="w-5 h-5" />
+            </div>
+            <span className="text-[10px] font-mono-tech font-bold">Logs</span>
+            {historyCount > 0 && (
+              <span className="absolute top-0 right-2 w-4 h-4 rounded-full bg-[#ff5352] text-white text-[9px] font-bold flex items-center justify-center">
+                {historyCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            onClick={() => onSelectTab('architecture')}
+            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+              activeTab === 'architecture'
+                ? 'text-[#24ffcd]'
+                : 'text-[#929090] hover:text-white'
+            }`}
+          >
+            <div className={`p-1 rounded-lg ${activeTab === 'architecture' ? 'bg-[#24ffcd]/15 text-[#24ffcd]' : ''}`}>
+              <Layers className="w-5 h-5" />
+            </div>
+            <span className="text-[10px] font-mono-tech font-bold">NPU Tech</span>
+          </button>
+
+          <button
+            onClick={() => onSelectTab('code')}
+            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+              activeTab === 'code'
+                ? 'text-[#24ffcd]'
+                : 'text-[#929090] hover:text-white'
+            }`}
+          >
+            <div className={`p-1 rounded-lg ${activeTab === 'code' ? 'bg-[#24ffcd]/15 text-[#24ffcd]' : ''}`}>
+              <Code2 className="w-5 h-5 text-[#ff5352]" />
+            </div>
+            <span className="text-[10px] font-mono-tech font-bold">Code</span>
+          </button>
+        </div>
+
+        {/* BOTTOM HOME GESTURE BAR */}
+        <div className="w-full h-4 bg-[#0a0a0a] flex items-center justify-center shrink-0 pb-1">
+          <div className="w-32 h-1 bg-white/30 rounded-full" />
+        </div>
+      </div>
+    </div>
+  );
+};
