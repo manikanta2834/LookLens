@@ -1253,32 +1253,10 @@ Inference latency, hardware utilization, memory footprint, and thermal behavior 
 
 ---
 
-# 🤝 Contributing
 
-Contributions are welcome.
-
-```bash
-# Fork the repository
-
-# Create a feature branch
-git checkout -b feature/your-feature
-
-# Commit changes
-git commit -m "feat: add your feature"
-
-# Push
-git push origin feature/your-feature
-
-# Open a Pull Request
-```
 
 ---
 
-# 📜 License
-
-This project is released under the **MIT License**.
-
-See [`LICENSE`](LICENSE) for details.
 
 ---
 
