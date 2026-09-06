@@ -1,6 +1,11 @@
 {
   "name": "LookLens - On-Device Visual AI",
   "description": "100% Offline on-device visual AI assistant running high-performance vision inference on Snapdragon NPU with real-time camera HUD, speech synthesis, and Kinetic Obsidian glassmorphic UI.",
-  "requestFramePermissions": ["camera", "microphone"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

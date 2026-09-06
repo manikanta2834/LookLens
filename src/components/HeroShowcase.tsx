@@ -30,7 +30,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({
   onOpenFlutterCode,
 }) => {
   return (
-    <div className="w-full flex flex-col bg-[#0c0c0c] p-4 space-y-4 select-none pb-6">
+    <div className="w-full h-full flex-1 min-h-0 overflow-y-auto bg-[#0c0c0c] p-3 sm:p-4 space-y-3 sm:space-y-4 select-none pb-6">
       
       {/* Hero Banner Card with Snapdragon NPU badge */}
       <div className="relative rounded-3xl p-5 bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/15 overflow-hidden shadow-lg">

@@ -9,6 +9,16 @@ export interface BoundingBox {
   confidence: number;
 }
 
+export interface MedicineDetails {
+  activeSalt?: string;
+  purpose: string;
+  conditionsTreated: string[];
+  howItWorks?: string;
+  dosageGuidelines?: string;
+  keyWarnings?: string[];
+  sideEffects?: string[];
+}
+
 export interface ScanResult {
   id: string;
   title: string;
@@ -17,6 +27,7 @@ export interface ScanResult {
   imageUrl: string;
   summary: string;
   keyInsights: string[];
+  medicineDetails?: MedicineDetails;
   technicalDetails: {
     model: string;
     precision: string;

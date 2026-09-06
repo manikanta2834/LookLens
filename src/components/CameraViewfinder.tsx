@@ -211,14 +211,14 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between bg-[#080808] overflow-hidden select-none">
+    <div className="relative w-full h-full flex-1 min-h-0 flex flex-col justify-between bg-[#080808] overflow-hidden select-none">
       
       {/* Top Mobile Controls HUD Bar */}
-      <div className="relative z-20 flex items-center justify-between p-3.5 bg-gradient-to-b from-black/90 via-black/60 to-transparent">
+      <div className="relative z-20 flex items-center justify-between px-3 py-2 sm:px-3.5 sm:py-2.5 bg-gradient-to-b from-black/95 via-black/70 to-transparent shrink-0">
         {/* Left: 100% Offline Toggle */}
         <button
           onClick={onToggleOffline}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border backdrop-blur-md transition-all cursor-pointer shadow-sm ${
+          className={`flex items-center gap-1.5 px-2 py-1 rounded-full border backdrop-blur-md transition-all cursor-pointer shadow-sm ${
             isOfflineMode
               ? 'bg-[#24ffcd]/15 border-[#24ffcd]/40 text-[#24ffcd]'
               : 'bg-white/10 border-white/20 text-white/70'
@@ -226,13 +226,13 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
           title="Toggle 100% On-Device Offline Mode"
         >
           <span className={`w-1.5 h-1.5 rounded-full ${isOfflineMode ? 'bg-[#24ffcd] animate-pulse' : 'bg-white/40'}`} />
-          <span className="font-mono-tech text-[10px] font-bold tracking-wider">
+          <span className="font-mono-tech text-[9px] sm:text-[10px] font-bold tracking-wider">
             100% OFFLINE
           </span>
-          <span className={`w-5 h-2.5 rounded-full p-0.5 flex items-center transition-colors ${
+          <span className={`w-4 h-2 sm:w-5 sm:h-2.5 rounded-full p-0.5 flex items-center transition-colors ${
             isOfflineMode ? 'bg-[#24ffcd]/40 justify-end' : 'bg-white/20 justify-start'
           }`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${isOfflineMode ? 'bg-[#24ffcd]' : 'bg-white'}`} />
+            <span className={`w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full ${isOfflineMode ? 'bg-[#24ffcd]' : 'bg-white'}`} />
           </span>
         </button>
 
@@ -242,11 +242,11 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
           <div className="relative">
             <button
               onClick={() => setShowLangMenu(!showLangMenu)}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-black/60 backdrop-blur-md border border-[#24ffcd]/40 text-[#24ffcd] text-[11px] font-mono-tech transition-all shadow"
+              className="flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-xl bg-black/60 backdrop-blur-md border border-[#24ffcd]/40 text-[#24ffcd] text-[10px] sm:text-[11px] font-mono-tech transition-all shadow"
             >
-              <Globe className="w-3 h-3 text-[#24ffcd]" />
+              <Globe className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#24ffcd]" />
               <span className="font-bold">{selectedLang.nativeName}</span>
-              <ChevronDown className={`w-3 h-3 transition-transform ${showLangMenu ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-2.5 h-2.5 sm:w-3 sm:h-3 transition-transform ${showLangMenu ? 'rotate-180' : ''}`} />
             </button>
 
             {showLangMenu && (
@@ -278,10 +278,10 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
           {/* Quick Upload Button */}
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="p-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-white hover:text-[#24ffcd] transition-colors"
+            className="p-1 sm:p-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-white hover:text-[#24ffcd] transition-colors"
             title="Upload Image"
           >
-            <Upload className="w-4 h-4" />
+            <Upload className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
           <input
             type="file"
@@ -294,16 +294,16 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
           {/* History button */}
           <button
             onClick={onOpenHistory}
-            className="p-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-[#24ffcd] hover:bg-white/10 transition-colors"
+            className="p-1 sm:p-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-[#24ffcd] hover:bg-white/10 transition-colors"
             title="View Logs"
           >
-            <History className="w-4 h-4" />
+            <History className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
       </div>
 
-      {/* Main Portrait Viewfinder Stage */}
-      <div className="relative flex-1 w-full bg-black overflow-hidden flex items-center justify-center min-h-[380px]">
+      {/* Main Portrait Viewfinder Stage (Flexibly fills exact remaining height without scroll) */}
+      <div className="relative flex-1 min-h-0 w-full bg-black overflow-hidden flex items-center justify-center">
         {/* HUD Corner Brackets */}
         <div className="hud-bracket-tl m-3 z-10" />
         <div className="hud-bracket-tr m-3 z-10" />
@@ -533,15 +533,15 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
       </div>
 
       {/* Bottom Shutter & Phone Controls Action Bar */}
-      <div className="relative z-20 px-5 py-4 bg-gradient-to-t from-black via-black/90 to-transparent flex items-center justify-between">
+      <div className="relative z-20 px-4 py-2 sm:py-3 bg-gradient-to-t from-black via-black/90 to-transparent flex items-center justify-between shrink-0">
         
         {/* Left: Gallery upload icon */}
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-all active:scale-95 shadow-md"
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-all active:scale-95 shadow-md cursor-pointer"
           title="Upload from gallery"
         >
-          <ImageIcon className="w-5 h-5 text-[#24ffcd]" />
+          <ImageIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#24ffcd]" />
         </button>
 
         {/* Center: Main Camera Shutter Button */}
@@ -549,14 +549,14 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
           <button
             onClick={handleCapture}
             disabled={isProcessing}
-            className="group relative flex items-center justify-center p-1 rounded-full transition-transform active:scale-90 disabled:opacity-50"
+            className="group relative flex items-center justify-center p-1 rounded-full transition-transform active:scale-90 disabled:opacity-50 cursor-pointer"
           >
             {/* Outer Pulsing Ring */}
             <div className="absolute inset-0 rounded-full border-2 border-white/40 group-hover:border-[#ff5352] group-hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,83,82,0.4)]" />
             
             {/* Shutter Fill */}
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#ff5352] to-[#ff3b3a] border-2 border-white flex items-center justify-center shadow-lg group-hover:shadow-[0_0_25px_rgba(255,83,82,0.8)] transition-all">
-              <Camera className="w-7 h-7 text-white group-hover:scale-110 transition-transform" />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#ff5352] to-[#ff3b3a] border-2 border-white flex items-center justify-center shadow-lg group-hover:shadow-[0_0_25px_rgba(255,83,82,0.8)] transition-all">
+              <Camera className="w-6 h-6 sm:w-7 sm:h-7 text-white group-hover:scale-110 transition-transform" />
             </div>
           </button>
         </div>
@@ -564,15 +564,15 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
         {/* Right: History logs shortcut */}
         <button
           onClick={onOpenHistory}
-          className="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-all active:scale-95 shadow-md"
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-all active:scale-95 shadow-md cursor-pointer"
           title="View Past Scans"
         >
-          <History className="w-5 h-5 text-[#ff5352]" />
+          <History className="w-4 h-4 sm:w-5 sm:h-5 text-[#ff5352]" />
         </button>
       </div>
 
       {/* Telemetry Ticker */}
-      <div className="px-4 py-1.5 bg-black text-[10px] font-mono-tech text-[#929090] flex items-center justify-between border-t border-white/5">
+      <div className="px-3.5 py-1 bg-black text-[9px] sm:text-[10px] font-mono-tech text-[#929090] flex items-center justify-between border-t border-white/5 shrink-0">
         <span className="text-[#24ffcd] flex items-center gap-1">
           <Zap className="w-3 h-3" /> ~240ms On-Device
         </span>

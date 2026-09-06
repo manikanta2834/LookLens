@@ -1,4 +1,4 @@
-import { ScanResult, CategoryType } from '../types';
+import { ScanResult, CategoryType, MedicineDetails } from '../types';
 import { generateGenericInference } from '../data/mockInferenceData';
 
 export async function analyzeImageWithAI(
@@ -35,6 +35,7 @@ export async function analyzeImageWithAI(
                 'Entity identified with high optical fidelity',
                 'Zero cloud requirement when in offline NPU mode'
               ],
+          medicineDetails: d.medicineDetails || undefined,
           ocrText: d.ocrText || '',
           technicalDetails: {
             model: 'Snapdragon Multimodal Vision (INT4 / Gemini)',
@@ -58,7 +59,9 @@ export async function analyzeImageWithAI(
           followUps: [
             {
               sender: 'ai',
-              message: `I've analyzed this image and extracted the full explanation. Would you like me to translate, explain deeper, or summarize any part?`,
+              message: d.category === 'Medicine'
+                ? `I've analyzed this medicine: ${d.title}. Would you like to know specific dosage timings, food interactions (like avoiding fruit juices), or side effects?`
+                : `I've analyzed this image and extracted the full explanation. Would you like me to translate, explain deeper, or summarize any part?`,
               timestamp: Date.now()
             }
           ]
@@ -76,7 +79,7 @@ export async function analyzeImageWithAI(
 export async function translateResultWithAI(
   result: ScanResult,
   targetLanguage: string
-): Promise<{ title: string; explanation: string; keyInsights: string[] }> {
+): Promise<{ title: string; explanation: string; keyInsights: string[]; medicineDetails?: MedicineDetails }> {
   try {
     const res = await fetch('/api/translate', {
       method: 'POST',
@@ -85,6 +88,7 @@ export async function translateResultWithAI(
         title: result.title,
         explanation: result.summary,
         keyInsights: result.keyInsights,
+        medicineDetails: result.medicineDetails,
         targetLanguage
       })
     });
@@ -97,7 +101,8 @@ export async function translateResultWithAI(
           explanation: json.data.explanation || result.summary,
           keyInsights: Array.isArray(json.data.keyInsights) && json.data.keyInsights.length > 0
             ? json.data.keyInsights
-            : result.keyInsights
+            : result.keyInsights,
+          medicineDetails: json.data.medicineDetails || result.medicineDetails
         };
       }
     }
@@ -108,7 +113,8 @@ export async function translateResultWithAI(
   return {
     title: result.title,
     explanation: result.summary,
-    keyInsights: result.keyInsights
+    keyInsights: result.keyInsights,
+    medicineDetails: result.medicineDetails
   };
 }
 
@@ -124,7 +130,8 @@ export async function askFollowUpQuestion(
         question,
         contextTitle: result.title,
         contextExplanation: result.summary,
-        contextOcr: result.ocrText
+        contextOcr: result.ocrText,
+        medicineDetails: result.medicineDetails
       })
     });
 
